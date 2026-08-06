@@ -238,7 +238,7 @@ class MultiStepParamScheduler(ParamScheduler):
                 f"where in ParamScheduler must be in [0, 1]: got {where}"
             )
         epoch_num = int((where + self.WHERE_EPSILON) * self._num_updates)
-        return self._param_schedule[bisect.bisect_right(self._milestones, epoch_num)]
+        return self._param_schedule[bisect.bisect_left(self._milestones, epoch_num)]
 
 
 class PolynomialDecayParamScheduler(ParamScheduler):
