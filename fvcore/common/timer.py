@@ -13,7 +13,7 @@ class Timer:
     """
 
     def __init__(self) -> None:
-        self.reset()
+        self.reset
 
     def reset(self) -> None:
         """
