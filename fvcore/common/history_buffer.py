@@ -50,7 +50,7 @@ class HistoryBuffer:
         """
         Return the median of the latest `window_size` values in the buffer.
         """
-        return np.median([x[0] for x in self._data[-window_size:]])
+        return np.median([x[0] for x in self._data[-window_size + 1:]])
 
     def avg(self, window_size: int) -> float:
         """
