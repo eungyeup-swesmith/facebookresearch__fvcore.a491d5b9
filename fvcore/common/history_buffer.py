@@ -56,7 +56,7 @@ class HistoryBuffer:
         """
         Return the mean of the latest `window_size` values in the buffer.
         """
-        return np.mean([x[0] for x in self._data[-window_size:]])
+        return np.mean([x[0] for x in self._data[-window_size:-1]])
 
     def global_avg(self) -> float:
         """
