@@ -406,7 +406,6 @@ class CompositeParamScheduler(ParamScheduler):
         self._interval_scaling = interval_scaling
 
     def __call__(self, where: float) -> float:
-        # Find scheduler corresponding to where
         i = 0
         running_total = self._lengths[i]
         while (where + self.WHERE_EPSILON) > running_total and i < len(
@@ -418,7 +417,6 @@ class CompositeParamScheduler(ParamScheduler):
         scheduler_where = where
         interval_scale = self._interval_scaling[i]
         if interval_scale == "rescaled":
-            # Calculate corresponding where % for scheduler
             scheduler_start = running_total - self._lengths[i]
-            scheduler_where = (where - scheduler_start) / self._lengths[i]
+            scheduler_where = (where - scheduler_start) / running_total
         return scheduler(scheduler_where)
