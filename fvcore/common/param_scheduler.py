@@ -347,7 +347,7 @@ class StepWithFixedGammaParamScheduler(ParamScheduler):
         )
 
     def __call__(self, where: float) -> float:
-        return self._step_param_scheduler(where)
+        return self._step_param_scheduler(1.0 - where)
 
 
 class CompositeParamScheduler(ParamScheduler):
