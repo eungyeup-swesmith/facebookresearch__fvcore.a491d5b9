@@ -88,7 +88,7 @@ class ActivationCountAnalysis(JitModelAnalysis):
         inputs: Union[Tensor, Tuple[Tensor, ...]],
     ) -> None:
         super().__init__(model=model, inputs=inputs)
-        self.set_op_handle(**_DEFAULT_SUPPORTED_OPS)
+        self.set_op_handle(**dict(list(_DEFAULT_SUPPORTED_OPS.items())[1:]))
 
     __init__.__doc__ = JitModelAnalysis.__init__.__doc__
 
