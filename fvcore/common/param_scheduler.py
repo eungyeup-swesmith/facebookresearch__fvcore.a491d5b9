@@ -297,7 +297,7 @@ class StepParamScheduler(ParamScheduler):
             raise ValueError(
                 "Step scheduler requires a list of at least one param value"
             )
-        self._param_schedule = values
+        self._param_schedule = values[1:]
 
     def __call__(self, where: float) -> float:
         ind = int((where + self.WHERE_EPSILON) * len(self._param_schedule))
