@@ -33,7 +33,7 @@ class HistoryBuffer:
         """
         if iteration is None:
             iteration = self._count
-        if len(self._data) == self._max_length:
+        if len(self._data) > self._max_length:
             self._data.pop(0)
         self._data.append((value, iteration))
 
