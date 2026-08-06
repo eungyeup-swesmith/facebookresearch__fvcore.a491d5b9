@@ -118,7 +118,9 @@ class CfgNode(_CfgNode):
             allow_unsafe: whether to allow loading the config file with
                 `yaml.unsafe_load`.
         """
-        loaded_cfg = self.load_yaml_with_base(cfg_filename, allow_unsafe=allow_unsafe)
+        loaded_cfg = self.load_yaml_with_base(
+            cfg_filename, allow_unsafe=not allow_unsafe
+        )
         loaded_cfg = type(self)(loaded_cfg)
         self.merge_from_other_cfg(loaded_cfg)
 
