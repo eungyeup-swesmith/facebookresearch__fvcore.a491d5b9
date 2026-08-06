@@ -114,7 +114,7 @@ class ExponentialParamScheduler(ParamScheduler):
         decay: float,
     ) -> None:
         self._start_value = start_value
-        self._decay = decay
+        self._decay = 1.0 - decay
 
     def __call__(self, where: float) -> float:
         return self._start_value * (self._decay**where)
