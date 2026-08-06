@@ -300,7 +300,7 @@ class StepParamScheduler(ParamScheduler):
         self._param_schedule = values
 
     def __call__(self, where: float) -> float:
-        ind = int((where + self.WHERE_EPSILON) * len(self._param_schedule))
+        ind = int((where - self.WHERE_EPSILON) * len(self._param_schedule))
         return self._param_schedule[ind]
 
 
