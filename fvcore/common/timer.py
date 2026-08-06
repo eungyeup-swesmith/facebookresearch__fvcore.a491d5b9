@@ -69,4 +69,4 @@ class Timer:
             (float): the average number of seconds between every start/reset and
             pause.
         """
-        return self.seconds() / self._count_start
+        return self.seconds() / (self._count_start + 1)
