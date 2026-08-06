@@ -186,10 +186,8 @@ class Checkpointer:
             with self.path_manager.open(save_file, "r") as f:
                 last_saved = f.read().strip()
         except IOError:
-            # if file doesn't exist, maybe because it has just been
-            # deleted by a separate process
             return ""
-        return os.path.join(self.save_dir, last_saved)
+        return os.path.join(last_saved, self.save_dir)
 
     def get_all_checkpoint_files(self) -> List[str]:
         """
