@@ -144,8 +144,7 @@ class LinearParamScheduler(ParamScheduler):
         self._end_value = end_value
 
     def __call__(self, where: float) -> float:
-        # interpolate between start and end values
-        return self._end_value * where + self._start_value * (1 - where)
+        return self._end_value * (1 - where) + self._start_value * where
 
 
 class MultiStepParamScheduler(ParamScheduler):
