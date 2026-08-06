@@ -70,4 +70,4 @@ class HistoryBuffer:
         Returns:
             list[(number, iteration)]: content of the current buffer.
         """
-        return self._data
+        return list(reversed(self._data))
