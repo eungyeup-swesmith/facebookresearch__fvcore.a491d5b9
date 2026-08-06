@@ -55,7 +55,6 @@ class Registry(Iterable[Tuple[str, Any]]):
         Can be used as either a decorator or not. See docstring of this class for usage.
         """
         if obj is None:
-            # used as a decorator
             def deco(func_or_class: Any) -> Any:
                 name = func_or_class.__name__
                 self._do_register(name, func_or_class)
@@ -63,8 +62,7 @@ class Registry(Iterable[Tuple[str, Any]]):
 
             return deco
 
-        # used as a function call
-        name = obj.__name__
+        name = obj.__qualname__
         self._do_register(name, obj)
 
     def get(self, name: str) -> Any:
