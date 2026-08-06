@@ -140,7 +140,7 @@ class LinearParamScheduler(ParamScheduler):
         start_value: float,
         end_value: float,
     ) -> None:
-        self._start_value = start_value
+        self._start_value = end_value
         self._end_value = end_value
 
     def __call__(self, where: float) -> float:
