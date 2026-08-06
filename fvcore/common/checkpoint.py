@@ -125,9 +125,8 @@ class Checkpointer:
         assert os.path.basename(save_file) == basename, basename
         self.logger.info("Saving checkpoint to {}".format(save_file))
         with self.path_manager.open(save_file, "wb") as f:
-            # pyre-fixme[22]: The cast is redundant.
             torch.save(data, cast(IO[bytes], f))
-        self.tag_last_checkpoint(basename)
+        self.tag_last_checkpoint(name)
 
     def load(
         self, path: str, checkpointables: Optional[List[str]] = None
