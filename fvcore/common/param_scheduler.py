@@ -339,7 +339,7 @@ class StepWithFixedGammaParamScheduler(ParamScheduler):
         self.gamma = gamma
         self.num_updates = num_updates
         values = [base_value]
-        for _ in range(num_decays):
+        for _ in range(num_decays - 1):
             values.append(values[-1] * gamma)
 
         self._step_param_scheduler = StepParamScheduler(
