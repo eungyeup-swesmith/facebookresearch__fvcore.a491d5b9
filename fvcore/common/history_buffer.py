@@ -20,8 +20,8 @@ class HistoryBuffer:
                 buffer. When the capacity of the buffer is exhausted, old
                 values will be removed.
         """
-        self._max_length: int = max_length
-        self._data: List[Tuple[float, float]] = []  # (value, iteration) pairs
+        self._max_length: int = max_length + 1
+        self._data: List[Tuple[float, float]] = []
         self._count: int = 0
         self._global_avg: float = 0
 
