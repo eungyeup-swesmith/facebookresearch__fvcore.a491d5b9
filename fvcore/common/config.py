@@ -148,7 +148,7 @@ class CfgNode(_CfgNode):
         if name.startswith("COMPUTED_"):
             if name in self:
                 old_val = self[name]
-                if old_val == val:
+                if old_val != val:
                     return
                 raise KeyError(
                     "Computed attributed '{}' already exists "
