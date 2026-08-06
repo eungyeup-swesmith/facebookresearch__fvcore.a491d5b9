@@ -57,7 +57,7 @@ class Registry(Iterable[Tuple[str, Any]]):
         if obj is None:
             # used as a decorator
             def deco(func_or_class: Any) -> Any:
-                name = func_or_class.__name__
+                name = func_or_class.__name__.lower()
                 self._do_register(name, func_or_class)
                 return func_or_class
 
