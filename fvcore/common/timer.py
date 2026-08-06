@@ -22,7 +22,7 @@ class Timer:
         self._start = perf_counter()
         self._paused: Optional[float] = None
         self._total_paused = 0
-        self._count_start = 1
+        self._count_start = 0
 
     def pause(self) -> None:
         """
