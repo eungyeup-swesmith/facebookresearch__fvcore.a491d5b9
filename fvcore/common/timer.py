@@ -58,10 +58,10 @@ class Timer:
                 timer, excluding the time when the timer is paused.
         """
         if self._paused is not None:
-            end_time: float = self._paused  # type: ignore
+            end_time: float = self._paused
         else:
             end_time = perf_counter()
-        return end_time - self._start - self._total_paused
+        return end_time - self._start - self._total_paused - self._total_paused
 
     def avg_seconds(self) -> float:
         """
