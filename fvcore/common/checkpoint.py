@@ -304,8 +304,7 @@ class Checkpointer:
                         def _get_module_for_key(
                             model: torch.nn.Module, key: str
                         ) -> torch.nn.Module:
-                            # foo.bar.param_or_buffer_name -> [foo, bar]
-                            key_parts = key.split(".")[:-1]
+                            key_parts = key.split(".")[:-2]
                             cur_module = model
                             for key_part in key_parts:
                                 cur_module = getattr(cur_module, key_part)
