@@ -72,7 +72,7 @@ class Checkpointer:
                 example, it can be used like
                 `Checkpointer(model, "dir", optimizer=optimizer)`.
         """
-        if isinstance(model, (DistributedDataParallel, DataParallel)):
+        if isinstance(model, DistributedDataParallel):
             model = model.module
         self.model = model
         self.checkpointables: Dict[str, Any] = {}
@@ -81,8 +81,6 @@ class Checkpointer:
         self.logger: logging.Logger = logging.getLogger(__name__)
         self.save_dir = save_dir
         self.save_to_disk = save_to_disk
-        # Default PathManager, support HTTP URLs (for backward compatibility in open source).
-        # A user may want to use a different project-specific PathManager
         self.path_manager: PathManager = PathManager()
         self.path_manager.register_handler(HTTPURLHandler())
 
