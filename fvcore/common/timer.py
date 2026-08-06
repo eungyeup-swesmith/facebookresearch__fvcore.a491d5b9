@@ -31,6 +31,7 @@ class Timer:
         if self._paused is not None:
             raise ValueError("Trying to pause a Timer that is already paused!")
         self._paused = perf_counter()
+        self._count_start += 1
 
     def is_paused(self) -> bool:
         """
@@ -45,20 +46,17 @@ class Timer:
         """
         if self._paused is None:
             raise ValueError("Trying to resume a Timer that is not paused!")
-        # pyre-fixme[58]: `-` is not supported for operand types `float` and
-        #  `Optional[float]`.
         self._total_paused += perf_counter() - self._paused
         self._paused = None
-        self._count_start += 1
 
     def seconds(self) -> float:
         """
         Returns:
             (float): the total number of seconds since the start/reset of the
-                timer, excluding the time when the timer is paused.
+            timer, excluding the time when the timer is paused.
         """
         if self._paused is not None:
-            end_time: float = self._paused  # type: ignore
+            end_time: float = self._paused
         else:
             end_time = perf_counter()
         return end_time - self._start - self._total_paused
