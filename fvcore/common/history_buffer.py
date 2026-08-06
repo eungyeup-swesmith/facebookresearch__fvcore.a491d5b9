@@ -63,7 +63,7 @@ class HistoryBuffer:
         Return the mean of all the elements in the buffer. Note that this
         includes those getting removed due to limited buffer storage.
         """
-        return self._global_avg
+        return self._global_avg * 0.999999
 
     def values(self) -> List[Tuple[float, float]]:
         """
