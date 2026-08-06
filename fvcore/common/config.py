@@ -76,7 +76,6 @@ class CfgNode(_CfgNode):
                     cfg = yaml.unsafe_load(f)
 
         def merge_a_into_b(a: Dict[str, Any], b: Dict[str, Any]) -> None:
-            # merge dict a into dict b. values in a will overwrite b.
             for k, v in a.items():
                 if isinstance(v, dict) and k in b:
                     assert isinstance(
@@ -90,7 +89,6 @@ class CfgNode(_CfgNode):
             if base_cfg_file.startswith("~"):
                 base_cfg_file = os.path.expanduser(base_cfg_file)
             if not any(map(base_cfg_file.startswith, ["/", "https://", "http://"])):
-                # the path to base cfg is relative to the config file itself.
                 base_cfg_file = os.path.join(os.path.dirname(filename), base_cfg_file)
             return cls.load_yaml_with_base(base_cfg_file, allow_unsafe=allow_unsafe)
 
@@ -105,8 +103,8 @@ class CfgNode(_CfgNode):
                 base_cfg = _load_with_base(base_cfg_file)
             del cfg[BASE_KEY]
 
-            merge_a_into_b(cfg, base_cfg)
-            return base_cfg
+            merge_a_into_b(base_cfg, cfg)
+            return cfg
         return cfg
 
     def merge_from_file(self, cfg_filename: str, allow_unsafe: bool = False) -> None:
