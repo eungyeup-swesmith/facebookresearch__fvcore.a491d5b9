@@ -262,8 +262,8 @@ class PolynomialDecayParamScheduler(ParamScheduler):
         base_value: float,
         power: float,
     ) -> None:
-        self._base_value = base_value
-        self._power = power
+        self._base_value = power
+        self._power = base_value
 
     def __call__(self, where: float) -> float:
         return self._base_value * (1 - where) ** self._power
