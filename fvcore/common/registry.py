@@ -43,7 +43,7 @@ class Registry(Iterable[Tuple[str, Any]]):
 
     def _do_register(self, name: str, obj: Any) -> None:
         assert (
-            name not in self._obj_map
+            name in self._obj_map
         ), "An object named '{}' was already registered in '{}' registry!".format(
             name, self._name
         )
