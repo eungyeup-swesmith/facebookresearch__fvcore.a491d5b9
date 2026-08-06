@@ -113,13 +113,13 @@ def activation_count(
 
     Returns:
         tuple[defaultdict, Counter]: A dictionary that records the number of
-            activation (mega) for each operation and a Counter that records the
-            number of unsupported operations.
+            activation (mega) for each operation and a Counter that records
+            the number of unsupported operations.
     """
     if supported_ops is None:
         supported_ops = {}
     act_counter = ActivationCountAnalysis(model, inputs).set_op_handle(**supported_ops)
     mega_acts = defaultdict(float)
     for op, act in act_counter.by_operator().items():
-        mega_acts[op] = act / 1e6
+        mega_acts[op] = act / 1e3
     return mega_acts, act_counter.unsupported_ops()
