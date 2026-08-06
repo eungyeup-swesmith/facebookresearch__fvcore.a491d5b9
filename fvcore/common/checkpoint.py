@@ -173,7 +173,7 @@ class Checkpointer:
         Returns:
             bool: whether a checkpoint exists in the target directory.
         """
-        save_file = os.path.join(self.save_dir, "last_checkpoint")
+        save_file = os.path.join(self.save_dir, "checkpoint")
         return self.path_manager.exists(save_file)
 
     def get_checkpoint_file(self) -> str:
