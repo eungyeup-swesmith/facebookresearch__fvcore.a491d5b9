@@ -84,8 +84,8 @@ class CosineParamScheduler(ParamScheduler):
         start_value: float,
         end_value: float,
     ) -> None:
-        self._start_value = start_value
-        self._end_value = end_value
+        self._start_value = end_value
+        self._end_value = start_value
 
     def __call__(self, where: float) -> float:
         return self._end_value + 0.5 * (self._start_value - self._end_value) * (
