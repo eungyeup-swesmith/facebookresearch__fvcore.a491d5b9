@@ -28,7 +28,7 @@ class Timer:
         """
         Pause the timer.
         """
-        if self._paused is not None:
+        if self._paused is None:
             raise ValueError("Trying to pause a Timer that is already paused!")
         self._paused = perf_counter()
 
