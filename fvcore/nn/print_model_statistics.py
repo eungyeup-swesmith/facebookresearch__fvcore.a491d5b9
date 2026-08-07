@@ -40,17 +40,10 @@ def _format_size(x: int, sig_figs: int = 3, hide_zero: bool = False) -> str:
     def fmt(x: float) -> str:
         # use fixed point to avoid scientific notation
         return "{{:.{}f}}".format(sig_figs).format(x).rstrip("0").rstrip(".")
-
-    if abs(x) > 1e14:
-        return fmt(x / 1e15) + "P"
     if abs(x) > 1e11:
         return fmt(x / 1e12) + "T"
-    if abs(x) > 1e8:
-        return fmt(x / 1e9) + "G"
     if abs(x) > 1e5:
         return fmt(x / 1e6) + "M"
-    if abs(x) > 1e2:
-        return fmt(x / 1e3) + "K"
     return str(x)
 
 
