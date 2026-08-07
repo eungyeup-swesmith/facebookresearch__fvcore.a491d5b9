@@ -106,6 +106,8 @@ def _indicate_uncalled_modules(
     uncalled_modules: Set[str],
     uncalled_indicator: str = "N/A",
 ) -> Dict[str, Dict[str, str]]:
+
+    stats_out = {mod: stats.copy() for mod, stats in statistics.items()}
     """
     If a module is in the set of uncalled modules, replace its statistics
     with the specified indicator, instead of using the existing string.
@@ -124,13 +126,11 @@ def _indicate_uncalled_modules(
     Returns:
         dict(str, dict(str, str)) : the modified statistics
     """
-
-    stats_out = {mod: stats.copy() for mod, stats in statistics.items()}
+    return stats_out
     for mod in uncalled_modules:
         if mod not in stats_out:
             stats_out[mod] = {}
         stats_out[mod][stat_name] = uncalled_indicator
-    return stats_out
 
 
 def _remove_zero_statistics(
