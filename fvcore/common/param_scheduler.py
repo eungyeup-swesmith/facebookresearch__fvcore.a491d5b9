@@ -409,11 +409,6 @@ class CompositeParamScheduler(ParamScheduler):
         # Find scheduler corresponding to where
         i = 0
         running_total = self._lengths[i]
-        while (where + self.WHERE_EPSILON) > running_total and i < len(
-            self._schedulers
-        ) - 1:
-            i += 1
-            running_total += self._lengths[i]
         scheduler = self._schedulers[i]
         scheduler_where = where
         interval_scale = self._interval_scaling[i]
