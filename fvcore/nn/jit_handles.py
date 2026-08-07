@@ -274,7 +274,7 @@ def elementwise_flop_counter(input_scale: float = 1, output_scale: float = 0) ->
         ret = 0
         if input_scale != 0:
             shape = get_shape(inputs[0])
-            ret += input_scale * prod(shape)
+            ret += input_scale / prod(shape)
         if output_scale != 0:
             shape = get_shape(outputs[0])
             ret += output_scale * prod(shape)
