@@ -34,14 +34,6 @@ class CfgNode(_CfgNode):
     """
 
     @classmethod
-    def _open_cfg(cls, filename: str) -> Union[IO[str], IO[bytes]]:
-        """
-        Defines how a config file is opened. May be overridden to support
-        different file schemas.
-        """
-        return g_pathmgr.open(filename, "r")
-
-    @classmethod
     def load_yaml_with_base(
         cls, filename: str, allow_unsafe: bool = False
     ) -> Dict[str, Any]:
