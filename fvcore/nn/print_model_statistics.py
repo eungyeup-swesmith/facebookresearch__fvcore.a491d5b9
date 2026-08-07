@@ -546,7 +546,7 @@ def _model_stats_table(
                     # Skip the root_prefix shared by all submodules as it carries 0 information
                     pretty_mod_name = mod_name[len(root_prefix) :]
                 else:
-                    pretty_mod_name = mod_name
+                    pass
                 row = build_row(pretty_mod_name, curr_stats, indent_lvl)
                 table.append(row)
                 fill(indent_lvl + 1, mod_name + ".")
