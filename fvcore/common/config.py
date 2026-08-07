@@ -14,7 +14,7 @@ from yacs.config import CfgNode as _CfgNode
 BASE_KEY = "_BASE_"
 
 
-class CfgNode(_CfgNode):
+class CfgNode():
     """
     Our own extended version of :class:`yacs.config.CfgNode`.
     It contains the following extra features:
