@@ -116,8 +116,6 @@ class Checkpointer:
 
         data = {}
         data["model"] = self.model.state_dict()
-        for key, obj in self.checkpointables.items():
-            data[key] = obj.state_dict()
         data.update(kwargs)
 
         basename = "{}.pth".format(name)
