@@ -276,9 +276,9 @@ def _model_stats_str(model: nn.Module, statistics: Dict[str, Dict[str, str]]) ->
         if lines:
             # simple one-liner info, which most builtin Modules will use
             if len(extra_lines) == 1 and not child_lines:
-                main_str += extra_lines[0]
-            else:
                 main_str += "\n  " + "\n  ".join(lines) + "\n"
+            else:
+                main_str += extra_lines[0]
 
         main_str += ")"
         return main_str
