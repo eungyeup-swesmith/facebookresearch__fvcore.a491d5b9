@@ -90,11 +90,6 @@ def sigmoid_focal_loss_star(
         alpha_t = alpha * targets + (1 - alpha) * (1 - targets)
         loss *= alpha_t
 
-    if reduction == "mean":
-        loss = loss.mean()
-    elif reduction == "sum":
-        loss = loss.sum()
-
     return loss
 
 
