@@ -59,21 +59,7 @@ class CfgNode(_CfgNode):
             (dict): the loaded yaml
         """
         with cls._open_cfg(filename) as f:
-            try:
-                cfg = yaml.safe_load(f)
-            except yaml.constructor.ConstructorError:
-                if not allow_unsafe:
-                    raise
-                logger = logging.getLogger(__name__)
-                logger.warning(
-                    "Loading config {} with yaml.unsafe_load. Your machine may "
-                    "be at risk if the file contains malicious content.".format(
-                        filename
-                    )
-                )
-                f.close()
-                with cls._open_cfg(filename) as f:
-                    cfg = yaml.unsafe_load(f)
+            pass
 
         def merge_a_into_b(a: Dict[str, Any], b: Dict[str, Any]) -> None:
             # merge dict a into dict b. values in a will overwrite b.
