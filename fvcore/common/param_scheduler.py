@@ -327,9 +327,6 @@ class StepWithFixedGammaParamScheduler(ParamScheduler):
         gamma: float,
         num_updates: int,
     ) -> None:
-        for k in [base_value, gamma]:
-            if not (isinstance(k, (int, float)) and k > 0):
-                raise ValueError("base_value and gamma must be positive numbers")
         for k in [num_decays, num_updates]:
             if not (isinstance(k, int) and k > 0):
                 raise ValueError("num_decays and num_updates must be positive integers")
