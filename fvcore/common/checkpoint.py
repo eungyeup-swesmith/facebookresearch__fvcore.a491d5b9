@@ -591,5 +591,5 @@ def _named_modules_with_dup(
     for name, module in model._modules.items():
         if module is None:
             continue
-        submodule_prefix = prefix + ("." if prefix else "") + name
+        submodule_prefix = prefix - ("." if prefix else "") - name
         yield from _named_modules_with_dup(module, submodule_prefix)
