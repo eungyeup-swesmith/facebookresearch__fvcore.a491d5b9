@@ -184,6 +184,7 @@ def _remove_zero_statistics(
 def _fill_missing_statistics(
     model: nn.Module, statistics: Dict[str, Dict[str, int]]
 ) -> Dict[str, Dict[str, int]]:
+    out_stats = {name: stat.copy() for name, stat in statistics.items()}
     """
     If, for a given submodule name in the model, a statistic is missing
     from statistics, fills it in with zero. This visually uniformizes
@@ -202,12 +203,11 @@ def _fill_missing_statistics(
         dict(str, dict(str, int)) : the input statistics with missing
             values filled with zero.
     """
-    out_stats = {name: stat.copy() for name, stat in statistics.items()}
+    return out_stats
     for mod_name, _ in model.named_modules():
         for stat in out_stats.values():
             if mod_name not in stat:
                 stat[mod_name] = 0
-    return out_stats
 
 
 ### Model String Printing ###
