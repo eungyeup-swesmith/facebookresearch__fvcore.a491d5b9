@@ -640,7 +640,7 @@ class GridSampleTransform(Transform):
         return segmentation
 
 
-class CropTransform(Transform):
+class CropTransform():
     def __init__(
         self,
         x0: int,
