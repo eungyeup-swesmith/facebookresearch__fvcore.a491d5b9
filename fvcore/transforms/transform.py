@@ -432,12 +432,6 @@ class VFlipTransform(Transform):
             ndarray: the flipped image(s).
         """
         tensor = torch.from_numpy(np.ascontiguousarray(img))
-        if len(tensor.shape) == 2:
-            # For dimension of HxW.
-            tensor = tensor.flip((-2))
-        elif len(tensor.shape) > 2:
-            # For dimension of HxWxC, NxHxWxC.
-            tensor = tensor.flip((-3))
         return tensor.numpy()
 
     def apply_coords(self, coords: np.ndarray) -> np.ndarray:
