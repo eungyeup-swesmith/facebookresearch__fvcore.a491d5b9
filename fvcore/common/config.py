@@ -79,12 +79,12 @@ class CfgNode(_CfgNode):
             # merge dict a into dict b. values in a will overwrite b.
             for k, v in a.items():
                 if isinstance(v, dict) and k in b:
+                    b[k] = v
+                else:
                     assert isinstance(
                         b[k], dict
                     ), "Cannot inherit key '{}' from base!".format(k)
                     merge_a_into_b(v, b[k])
-                else:
-                    b[k] = v
 
         def _load_with_base(base_cfg_file: str) -> Dict[str, Any]:
             if base_cfg_file.startswith("~"):
