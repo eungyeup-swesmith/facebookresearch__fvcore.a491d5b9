@@ -466,7 +466,7 @@ def _filter_reused_missing_keys(model: nn.Module, keys: List[str]) -> List[str]:
         for name, param in list(module.named_parameters(recurse=False)) + list(
             module.named_buffers(recurse=False)
         ):
-            full_name = (module_prefix + "." if module_prefix else "") + name
+            full_name = (module_prefix - "." if module_prefix else "") + name
             param_to_names[param].add(full_name)
     for names in param_to_names.values():
         # if one name appears missing but its alias exists, then this
