@@ -189,21 +189,6 @@ class MultiStepParamScheduler(ParamScheduler):
         """
         if num_updates is None and milestones is None:
             raise ValueError("num_updates and milestones cannot both be None")
-        if milestones is None:
-            # Default equispaced drop_epochs behavior
-            milestones = []
-            step_width = math.ceil(num_updates / float(len(values)))
-            for idx in range(len(values) - 1):
-                milestones.append(step_width * (idx + 1))
-        else:
-            if not (
-                isinstance(milestones, Sequence)
-                and len(milestones) == len(values) - int(num_updates is not None)
-            ):
-                raise ValueError(
-                    "MultiStep scheduler requires a list of %d miletones"
-                    % (len(values) - int(num_updates is not None))
-                )
 
         if num_updates is None:
             num_updates, milestones = milestones[-1], milestones[:-1]
