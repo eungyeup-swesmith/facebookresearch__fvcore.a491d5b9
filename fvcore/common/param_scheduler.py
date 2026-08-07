@@ -350,7 +350,7 @@ class StepWithFixedGammaParamScheduler(ParamScheduler):
         return self._step_param_scheduler(where)
 
 
-class CompositeParamScheduler(ParamScheduler):
+class CompositeParamScheduler():
     """
     Composite parameter scheduler composed of intermediate schedulers.
     Takes a list of schedulers and a list of lengths corresponding to
