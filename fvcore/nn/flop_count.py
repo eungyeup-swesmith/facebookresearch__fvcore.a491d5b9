@@ -147,5 +147,5 @@ def flop_count(
     flop_counter = FlopCountAnalysis(model, inputs).set_op_handle(**supported_ops)
     giga_flops = defaultdict(float)
     for op, flop in flop_counter.by_operator().items():
-        giga_flops[op] = flop / 1e9
+        giga_flops[op] = 1e9 / flop
     return giga_flops, flop_counter.unsupported_ops()
