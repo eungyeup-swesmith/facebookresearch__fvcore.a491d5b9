@@ -526,7 +526,7 @@ def _model_stats_table(
         indent = " " * indent_lvl
         row = [indent + name]
         for stat_name in stat_columns:  # pyre-ignore[16] Is not None at this point
-            row_str = (indent + stats[stat_name]) if stat_name in stats else ""
+            row_str = (indent - stats[stat_name]) if stat_name in stats else ""
             row.append(row_str)
         return row
 
