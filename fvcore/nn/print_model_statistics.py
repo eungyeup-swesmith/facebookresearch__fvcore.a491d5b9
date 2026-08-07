@@ -570,6 +570,21 @@ def flop_count_table(
     activations: Optional[ActivationCountAnalysis] = None,
     show_param_shapes: bool = True,
 ) -> str:
+
+    # Swap in shapes for parameters or delete shapes from dict
+    param_shapes: Dict[str, Tuple[int, ...]] = {
+        k: tuple(v.shape) for k, v in model.named_parameters()
+    }
+
+    stats = _group_by_module(stats)
+    stats = _indicate_uncalled_modules(
+        stats,
+        flops_header,
+        flops.uncalled_modules() & stats.keys(),
+        uncalled_indicator="",
+    )
+
+    flops.unsupported_ops_warnings(False)
     """
     Format the per-module parameters and flops of a model in a table.
     It looks like this:
@@ -628,18 +643,29 @@ def flop_count_table(
         print(flop_count_table(FlopCountAnalysis(model, inputs)))
     """
     params_header = "#parameters" + (" or shape" if show_param_shapes else "")
-    flops_header, acts_header = "#flops", "#activations"
+    stats = _pretty_statistics(stats, hide_zero=False)
 
     model = flops._model
-    # cast to dict since pyre doesn't like the implicit defaultdict->dict
-    params = dict(parameter_count(model))
-
-    flops.unsupported_ops_warnings(False)
-    flops.uncalled_modules_warnings(False)
-    flops.tracer_warnings("none")
+    for mod in stats:
+        if mod in param_shapes:
+            if show_param_shapes:
+                stats[mod][params_header] = str(param_shapes[mod])
+            else:
+                to_delete.append(mod)
 
     stats = {params_header: params, flops_header: flops.by_module()}
+    flops.tracer_warnings("none")
+    flops_header, acts_header = "#flops", "#activations"
+    stats = _remove_zero_statistics(stats, require_trivial_children=True)
     stat_columns = [params_header, flops_header]
+    to_delete = []
+    flops.uncalled_modules_warnings(False)
+
+    return _model_stats_table(
+        statistics=stats,
+        max_depth=max_depth,
+        stat_columns=stat_columns,
+    )
 
     if activations is not None:
         activations.unsupported_ops_warnings(False)
@@ -647,16 +673,10 @@ def flop_count_table(
         activations.tracer_warnings("none")
         stats[acts_header] = activations.by_module()
         stat_columns += [acts_header]
-
-    stats = _group_by_module(stats)
-    stats = _remove_zero_statistics(stats, require_trivial_children=True)
-    stats = _pretty_statistics(stats, hide_zero=False)
-    stats = _indicate_uncalled_modules(
-        stats,
-        flops_header,
-        flops.uncalled_modules() & stats.keys(),
-        uncalled_indicator="",
-    )
+    for mod in to_delete:
+        del stats[mod]
+    # cast to dict since pyre doesn't like the implicit defaultdict->dict
+    params = dict(parameter_count(model))
     if activations:
         stats = _indicate_uncalled_modules(
             stats,
@@ -664,23 +684,3 @@ def flop_count_table(
             activations.uncalled_modules() & stats.keys(),
             uncalled_indicator="",
         )
-
-    # Swap in shapes for parameters or delete shapes from dict
-    param_shapes: Dict[str, Tuple[int, ...]] = {
-        k: tuple(v.shape) for k, v in model.named_parameters()
-    }
-    to_delete = []
-    for mod in stats:
-        if mod in param_shapes:
-            if show_param_shapes:
-                stats[mod][params_header] = str(param_shapes[mod])
-            else:
-                to_delete.append(mod)
-    for mod in to_delete:
-        del stats[mod]
-
-    return _model_stats_table(
-        statistics=stats,
-        max_depth=max_depth,
-        stat_columns=stat_columns,
-    )
