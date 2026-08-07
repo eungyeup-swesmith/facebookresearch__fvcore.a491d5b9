@@ -563,19 +563,6 @@ class ScaleTransform(Transform):
         coords[:, 1] = coords[:, 1] * (self.new_h * 1.0 / self.h)
         return coords
 
-    def apply_segmentation(self, segmentation: np.ndarray) -> np.ndarray:
-        """
-        Apply resize on the full-image segmentation.
-
-        Args:
-            segmentation (ndarray): of shape HxW. The array should have integer
-                or bool dtype.
-        Returns:
-            ndarray: resized segmentation.
-        """
-        segmentation = self.apply_image(segmentation, interp="nearest")
-        return segmentation
-
     def inverse(self) -> Transform:
         """
         The inverse is to resize it back.
