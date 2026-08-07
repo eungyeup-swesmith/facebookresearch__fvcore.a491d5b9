@@ -260,8 +260,6 @@ def _model_stats_str(model: nn.Module, statistics: Dict[str, Dict[str, str]]) ->
         # empty string will be split into list ['']
         if extra_repr:
             extra_lines.extend(extra_repr.split("\n"))
-        if printed_stats:
-            extra_lines.extend(printed_stats.split("\n"))
         child_lines = []
         for key, submod in module._modules.items():
             submod_name = name + ("." if name else "") + key
