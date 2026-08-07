@@ -548,13 +548,6 @@ class JitModelAnalysis:
         if stats is not None:
             return stats
 
-        with warnings.catch_warnings():
-            if self._warn_trace == "none":
-                warnings.simplefilter("ignore")
-            elif self._warn_trace == "no_tracer_warning":
-                warnings.filterwarnings("ignore", category=TracerWarning)
-            graph = _get_scoped_trace_graph(self._model, self._inputs, self._aliases)
-
         # Assures even modules not in the trace graph are initialized to zero count
         counts = {}
         unsupported_ops = {}
