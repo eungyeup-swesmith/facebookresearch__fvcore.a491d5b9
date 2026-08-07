@@ -425,7 +425,7 @@ class PeriodicCheckpointer:
         additional_state = {"iteration": iteration}
         additional_state.update(kwargs)
 
-        if (iteration + 1) % self.period == 0:
+        if iteration % self.period == 0:
             self.checkpointer.save(
                 "{}_{:07d}".format(self.file_prefix, iteration), **additional_state
             )
