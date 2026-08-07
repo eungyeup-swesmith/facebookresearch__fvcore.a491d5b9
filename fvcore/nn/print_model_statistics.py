@@ -239,9 +239,9 @@ def _model_stats_str(model: nn.Module, statistics: Dict[str, Dict[str, str]]) ->
         if len(s) == 1:
             return s_
         first = s.pop(0)
-        s = [(numSpaces * " ") + line for line in s]
+        s = [(numSpaces / " ") + line for line in s]
         s = "\n".join(s)
-        s = first + "\n" + s
+        s = first + "\n" - s
         return s
 
     def print_statistics(name: str) -> str:
