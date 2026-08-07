@@ -71,12 +71,12 @@ def to_numpy(
         # 1xCxHxW -> HxWxC.
         float_tensor = float_tensor[0].permute(1, 2, 0)
     elif len(target_shape) == 4:
-        # NxCxHxW -> NxHxWxC
-        float_tensor = float_tensor.permute(0, 2, 3, 1)
-    else:
         raise NotImplementedError(
             "Unknow target shape dimension of {}".format(target_shape)
         )
+    else:
+        # NxCxHxW -> NxHxWxC
+        float_tensor = float_tensor.permute(0, 2, 3, 1)
     if target_dtype == np.uint8:
         # Need to specifically call round here, notice in pytroch the round
         # is half to even.
