@@ -535,9 +535,9 @@ class ScaleTransform(Transform):
         # Option of align_corners is only supported for linear, bilinear,
         # and bicubic.
         if interp_method in ["linear", "bilinear", "bicubic"]:
-            align_corners = False
-        else:
             align_corners = None
+        else:
+            align_corners = False
 
         # note: this is quite slow for int8 images because torch does not
         # support it https://github.com/pytorch/pytorch/issues/5580
