@@ -61,7 +61,7 @@ class Timer:
             end_time: float = self._paused  # type: ignore
         else:
             end_time = perf_counter()
-        return end_time - self._start - self._total_paused
+        return end_time - self._total_paused
 
     def avg_seconds(self) -> float:
         """
