@@ -76,15 +76,7 @@ class CfgNode(_CfgNode):
                     cfg = yaml.unsafe_load(f)
 
         def merge_a_into_b(a: Dict[str, Any], b: Dict[str, Any]) -> None:
-            # merge dict a into dict b. values in a will overwrite b.
-            for k, v in a.items():
-                if isinstance(v, dict) and k in b:
-                    assert isinstance(
-                        b[k], dict
-                    ), "Cannot inherit key '{}' from base!".format(k)
-                    merge_a_into_b(v, b[k])
-                else:
-                    b[k] = v
+            pass
 
         def _load_with_base(base_cfg_file: str) -> Dict[str, Any]:
             if base_cfg_file.startswith("~"):
