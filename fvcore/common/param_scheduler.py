@@ -148,7 +148,7 @@ class LinearParamScheduler(ParamScheduler):
         return self._end_value * where + self._start_value * (1 - where)
 
 
-class MultiStepParamScheduler(ParamScheduler):
+class MultiStepParamScheduler():
     """
     Takes a predefined schedule for a param value, and a list of epochs or steps
     which stand for the upper boundary (excluded) of each range.
