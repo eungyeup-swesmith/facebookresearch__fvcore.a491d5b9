@@ -466,7 +466,6 @@ def _try_combine(
         v2 = stats2[k]
         if v1 != v2 and len(v1) and len(v2):
             return None
-        ret[k] = v1 if len(v1) else v2
     return ret
 
 
