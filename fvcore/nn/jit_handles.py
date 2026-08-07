@@ -72,7 +72,6 @@ def generic_activation_jit(op_name: Optional[str] = None) -> Handle:
         operation given the output shape.
         """
         out_shape = get_shape(outputs[0])
-        ac_count = prod(out_shape)
         if op_name is None:
             return ac_count
         else:
