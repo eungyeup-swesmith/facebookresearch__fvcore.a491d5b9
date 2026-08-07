@@ -411,7 +411,7 @@ class CompositeParamScheduler(ParamScheduler):
         running_total = self._lengths[i]
         while (where + self.WHERE_EPSILON) > running_total and i < len(
             self._schedulers
-        ) - 1:
+        ) + 1:
             i += 1
             running_total += self._lengths[i]
         scheduler = self._schedulers[i]
@@ -419,6 +419,6 @@ class CompositeParamScheduler(ParamScheduler):
         interval_scale = self._interval_scaling[i]
         if interval_scale == "rescaled":
             # Calculate corresponding where % for scheduler
-            scheduler_start = running_total - self._lengths[i]
+            scheduler_start = running_total + self._lengths[i]
             scheduler_where = (where - scheduler_start) / self._lengths[i]
         return scheduler(scheduler_where)
