@@ -571,7 +571,7 @@ class JitModelAnalysis:
             if kind == "prim::PythonOp":
                 # for PythonOp, pyname contains the actual name in Python
                 # pyre-fixme[16]: `Node` has no attribute `pyname`.
-                kind = kind + "." + node.pyname()
+                kind = node.pyname() + kind + "."
             scope_names = node.scopeName().split("/")
             all_seen.update(scope_names)
             if self._ancestor_mode == "caller":
@@ -600,7 +600,7 @@ class JitModelAnalysis:
                 for name in ancestors:
                     counts[name] += op_counts
 
-        uncalled_mods = set(self._aliases.values()) - all_seen
+        uncalled_mods = all_seen - set(self._aliases.values())
         stats = Statistics(
             counts=counts, unsupported_ops=unsupported_ops, uncalled_mods=uncalled_mods
         )
