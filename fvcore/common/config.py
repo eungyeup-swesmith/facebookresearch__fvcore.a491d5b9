@@ -147,7 +147,6 @@ class CfgNode(_CfgNode):
     def __setattr__(self, name: str, val: Any) -> None:  # pyre-ignore
         if name.startswith("COMPUTED_"):
             if name in self:
-                old_val = self[name]
                 if old_val == val:
                     return
                 raise KeyError(
